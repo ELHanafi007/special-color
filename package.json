@@ -1,0 +1,29 @@
+{
+  "name": "special-color",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "worker": "cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/khobar/map-worker.mjs",
+    "prebuild": "npm run worker",
+    "predev": "npm run worker"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "maplibre-gl": "^6.23.1",
+    "next": "^16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "latest"
+  }
+}
