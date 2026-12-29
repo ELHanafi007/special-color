@@ -44,7 +44,10 @@ button {
   justify-content: center;
   gap: 12px;
   text-decoration: none;
-  transition: color .32s,background-color .32s,border-color .32s;
+  transition:
+    color 0.32s,
+    background-color 0.32s,
+    border-color 0.32s;
 }
 button,
 select,
@@ -1291,3 +1294,290 @@ body:has(.wide) {
     animation: none;
   }
 }
+.mobileQuote {
+  display: none;
+}
+.more {
+  margin-inline-start: 24px;
+  color: white;
+  font-size: 15px;
+}
+.moreWork {
+  margin-top: 25px;
+}
+.inner {
+  animation: enter 0.62s ease-out;
+}
+.inner h1,
+html[dir="ltr"] .inner h1 {
+  font-size: clamp(42px, 5.2vw, 96px);
+  line-height: 1.12;
+  margin: 24px 0 32px;
+}
+.inner h2 {
+  font-size: clamp(26px, 2.5vw, 48px);
+  margin: 15px 0;
+}
+.inner #work,
+.directory,
+.guide {
+  padding: clamp(42px, 5vw, 88px) var(--pad);
+}
+.inner .gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  gap: 28px 16px;
+}
+.inner .gallery button {
+  width: 100%;
+}
+.journey {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 44px var(--pad);
+  border-block: 1px solid var(--line);
+  background: #121210;
+  font-size: clamp(18px, 1.6vw, 26px);
+}
+.journey a:hover,
+.back,
+.tiles a:hover h2 {
+  color: var(--g);
+}
+.tiles,
+.guide {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 52px 3vw;
+}
+.tiles a {
+  display: block;
+  overflow: hidden;
+}
+.sample {
+  background: url(/craft.webp) no-repeat;
+  background-size: 201% 201%;
+  aspect-ratio: 1.5;
+  transition: filter 0.7s;
+}
+.tiles .sample {
+  margin-bottom: 24px;
+  filter: brightness(0.8);
+}
+.tiles a:hover .sample {
+  filter: brightness(1.15);
+}
+.tiles p,
+.guide p {
+  max-width: 51ch;
+}
+.feature,
+.studio {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  direction: ltr;
+  align-items: center;
+  background: #161513;
+}
+html[dir="rtl"] :is(.feature, .studio) > div:last-child {
+  direction: rtl;
+}
+:is(.feature, .studio) > div:last-child {
+  padding: 50px 4.5vw;
+}
+.feature .sample {
+  width: 100%;
+  aspect-ratio: auto;
+  align-self: stretch;
+  min-height: 65svh;
+  background-size: auto 202%;
+}
+@media (min-aspect-ratio: 3/2) {
+  .feature .sample {
+    min-height: 39vw;
+    background-size: 202% auto;
+  }
+}
+.feature .gold,
+.studio .gold {
+  margin-top: 30px;
+}
+.guide small,
+.nextService small {
+  letter-spacing: normal;
+  font-family: inherit;
+  font-size: 16px;
+}
+.nextService {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 5vw;
+  background: #161513;
+}
+.nextService .sample {
+  width: 32%;
+  flex-shrink: 0;
+}
+.studio {
+  grid-template-columns: 60% 40%;
+}
+.studio .stage {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  min-height: 70svh;
+}
+.stage img,
+.stage input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 18% center;
+  transition: filter 0.55s;
+}
+.stage input {
+  inset: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+.stage:focus-within {
+  outline: 2px solid var(--g);
+  outline-offset: -3px;
+}
+.stage i {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: #fffc;
+  display: grid;
+  place-content: center;
+}
+.stage b {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--g);
+  color: #111;
+  font: 24px Rob;
+}
+.tones {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.tones .swatches {
+  margin-top: 9px;
+}
+html[dir="rtl"] .tones .swatches {
+  justify-content: flex-end;
+}
+.inner #visit,
+.inner #quote {
+  min-height: 70svh;
+}
+@media (max-width: 940px) {
+  .expanded .mobileQuote {
+    display: flex;
+    color: var(--g);
+  }
+  nav.expanded {
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+  }
+  .inner .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .feature,
+  .studio {
+    grid-template-columns: 100%;
+  }
+  .feature .sample,
+  .studio .stage {
+    min-height: auto;
+    aspect-ratio: 1.5;
+  }
+  .feature .sample {
+    background-size: 201% 201%;
+  }
+  :is(.feature, .studio) > div:last-child {
+    padding: 34px var(--pad);
+  }
+  .tones {
+    display: inline-block;
+    vertical-align: top;
+    width: 49%;
+  }
+  .studio .gold {
+    display: flex;
+    width: fit-content;
+  }
+}
+@media (max-width: 650px) {
+  .tiles,
+  .guide {
+    grid-template-columns: 100%;
+    gap: 30px;
+  }
+  .inner .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .inner .gallery strong {
+    font-size: 14px;
+    padding: 40px 10px 12px;
+    gap: 4px;
+  }
+  .inner .gallery svg {
+    width: 15px;
+    flex-shrink: 0;
+  }
+  .tones {
+    width: 100%;
+  }
+  .studio .stage {
+    aspect-ratio: 1.14;
+    position: sticky;
+    top: 64px;
+    z-index: 2;
+  }
+  .journey {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 18px;
+    padding-block: 26px;
+  }
+  .nextService h2 {
+    font-size: 20px;
+  }
+  .nextService small {
+    font-size: 13px;
+  }
+  .nextService .sample {
+    width: 39%;
+  }
+  .inner h1,
+  html[dir="ltr"] .inner h1 {
+    font-size: clamp(34px, 10vw, 52px);
+    margin: 16px 0 20px;
+  }
+  .inner .row {
+    margin-bottom: 10px;
+  }
+  .more {
+    margin-inline-start: 16px;
+  }
+}
+
+.feature .sample{container-type:size;background-image:none;position:relative}
+.feature .sample::before{content:"";position:absolute;inset:0;background-image:url(/craft.webp);background-position:inherit;background-size:max(202cqw,303cqh) auto}
+@media(max-width:940px){.feature .sample{width:100%;height:66.66vw}}

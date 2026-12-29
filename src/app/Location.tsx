@@ -15,7 +15,10 @@ export default function Location() {
     [ready, setReady] = useState(false),
     [wide, setWide] = useState(false);
   const speed = () =>
-    typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900;
+    typeof window !== "undefined" &&
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : 900;
   useEffect(() => {
     let dead = false,
       started = false,

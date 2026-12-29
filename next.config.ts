@@ -4,10 +4,10 @@ const config: NextConfig = {
   experimental: { agentUpgrade: false },
   async redirects() {
     return [
-      { source: "/models", destination: "/#services", permanent: false },
-      { source: "/stories", destination: "/#work", permanent: false },
-      { source: "/showroom", destination: "/#visit", permanent: false },
-      { source: "/contact", destination: "/#quote", permanent: false },
+      { source: "/models", destination: "/services", permanent: false },
+      { source: "/stories", destination: "/work", permanent: false },
+      { source: "/showroom", destination: "/visit", permanent: false },
+      { source: "/contact", destination: "/estimate", permanent: false },
     ];
   },
 };
